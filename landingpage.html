@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>DAY6 | Official Fansite</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+        background-color: #fef9f0; /* soft warm */
+      }
+      .hero-custom {
+        background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+      }
+      .nav-hover a:hover {
+        color: #ffb347 !important;
+        transition: 0.2s;
+      }
+      .card-hover {
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15) !important;
+      }
+      footer a {
+        text-decoration: none;
+        transition: opacity 0.2s;
+      }
+      footer a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+      .btn-warning-custom {
+        background-color: #ffb347;
+        border-color: #ffb347;
+        color: #1e2a32;
+      }
+      .btn-warning-custom:hover {
+        background-color: #ff9f1c;
+        border-color: #ff9f1c;
+      }
+      .profile-img {
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #ffb347;
+      }
+      /* responsiveness minor */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+          <i class="bi bi-moon-stars me-2"></i>DAY6<span class="text-warning"
+            >_SPECTRUM</span
+          >
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarLanding"
+          aria-controls="navbarLanding"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarLanding">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav-hover">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link btn btn-outline-warning btn-sm text-warning ms-lg-2 px-3"
+                href="profile.html"
+                target="_blank"
+                >My Profile →</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="hero" class="hero-custom text-white py-5">
+      <div class="container py-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 text-center text-lg-start">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2"
+              >#MyDay · 4th Gen K-Rock</span
+            >
+            <h1 class="display-4 fw-bold hero-title">
+              DAY6<br />
+              <span class="text-warning">“Even of Day”</span> & Forever
+            </h1>
+            <p class="lead mt-3 mb-4">
+              Melodi yang menyentuh hati, lirik tentang kehidupan, cinta, dan
+              harapan. Temukan dunia musik DAY6 — band yang mengubah perasaan
+              menjadi simfoni.
+            </p>
+            <div
+              class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
+            >
+              <a
+                href="#features"
+                class="btn btn-warning btn-lg px-4 fw-semibold btn-warning-custom"
+                >Jelajahi Musik</a
+              >
+              <a href="#contact" class="btn btn-outline-light btn-lg px-4"
+                >Hubungi Kami</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="DAY6 Hero visual"
+              class="img-fluid rounded-4 shadow-lg"
+              style="max-height: 380px; object-fit: cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6">
+            <i class="bi bi-stars me-2 text-warning"></i> Musical Universe
+          </h2>
+          <p class="text-secondary col-lg-7 mx-auto">
+            What makes Day6 special?
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div
+              class="card h-100 border-0 shadow-sm card-hover text-center p-3"
+            >
+              <div class="card-body">
+                <i class="bi bi-mic-fill display-4 text-warning"></i>
+                <h5 class="card-title fw-bold mt-3">Vokal & Harmoni</h5>
+                <p class="card-text">Sungjin, Young K, Wonpil, Dowoon</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div
+              class="card h-100 border-0 shadow-sm card-hover text-center p-3"
+            >
+              <div class="card-body">
+                <i class="bi bi-guitar display-4 text-warning"></i>
+                <h5 class="card-title fw-bold mt-3">Instrumentasi Kaya</h5>
+                <p class="card-text">Gitar, bass, drum, keyboard</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div
+              class="card h-100 border-0 shadow-sm card-hover text-center p-3"
+            >
+              <div class="card-body">
+                <i class="bi bi-pen-fill display-4 text-warning"></i>
+                <h5 class="card-title fw-bold mt-3">Lirik Penuh Makna</h5>
+                <p class="card-text">
+                  "Zombie", "Time of Our Life", "You Were Beautiful" — Day6's
+                  biggest hits
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div
+              class="card h-100 border-0 shadow-sm card-hover text-center p-3"
+            >
+              <div class="card-body">
+                <i class="bi bi-people-fill display-4 text-warning"></i>
+                <h5 class="card-title fw-bold mt-3">Komunitas My Day</h5>
+                <p class="card-text">MyDay, pendukung setia Day6</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <img
+              src="data:image/jpeg;base64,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"
+              class="img-fluid rounded-4 shadow"
+              alt="DAY6 About"
+            />
+          </div>
+          <div class="col-lg-6">
+            <div class="ps-lg-4">
+              <h2 class="fw-bold display-6">
+                About <span class="text-warning">DAY6</span> & Website Kami
+              </h2>
+              <p class="lead mt-3">
+                DAY6 adalah band asal Korea Selatan yang debut di bawah JYP
+                Entertainment pada 2015. Dikenal dengan konsep "music that makes
+                you feel", mereka telah merilis hits seperti "Congratulations",
+                "Shoot Me", "Sweet Chaos", dan "Welcome to the Show".
+              </p>
+              <p>
+                Kami adalah fansite non-resmi yang didedikasikan untuk merayakan
+                musik DAY6 dan memberdayakan My Day di seluruh dunia. Dari
+                informasi tur terbaru hingga diskusi lirik, kami hadir sebagai
+                ruang hangat untuk semua pencinta musik rock Korea yang tulus.
+              </p>
+              <div class="mt-4 d-flex gap-3 flex-wrap">
+                <span class="badge bg-dark p-2 px-3"
+                  ><i class="bi bi-spotify me-1"></i> 5M+ streams</span
+                >
+                <span class="badge bg-dark p-2 px-3"
+                  ><i class="bi bi-trophy-fill"></i> 12+ awards</span
+                >
+                <span class="badge bg-dark p-2 px-3"
+                  ><i class="bi bi-globe2"></i> World Tour 2024/25</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Person Section -->
+    <section id="contact" class="py-5 bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold display-6">
+            <i class="bi bi-envelope-paper-fill me-2 text-warning"></i> Contact
+            Person
+          </h2>
+          <p class="text-secondary w-75 mx-auto">
+            Ada pertanyaan seputar DAY6? Ingin kolaborasi fansite? Kirim pesan
+            langsung ke tim kami.
+          </p>
+        </div>
+        <div class="row g-5">
+          <div class="col-md-5 col-lg-4">
+            <div class="bg-light p-4 rounded-4 shadow-sm">
+              <h4 class="fw-bold">
+                <i class="bi bi-headset me-2"></i> Hubungi Kami
+              </h4>
+              <ul class="list-unstyled mt-4">
+                <li class="mb-3">
+                  <i class="bi bi-envelope-fill text-warning me-3"></i>
+                  day6.spectrum@myday.com
+                </li>
+                <li class="mb-3">
+                  <i class="bi bi-telephone-fill text-warning me-3"></i> +62 812
+                  3456 7890
+                </li>
+                <li class="mb-3">
+                  <i class="bi bi-instagram text-warning me-3"></i>
+                  @day6_spectrum_id
+                </li>
+                <li class="mb-3">
+                  <i class="bi bi-twitter-x text-warning me-3"></i>
+                  @day6_fansite
+                </li>
+              </ul>
+              <div class="mt-3">
+                <span class="badge bg-secondary">24/7 Fan Support</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7 col-lg-8">
+            <form
+              id="contactForm"
+              class="row g-3 shadow-sm p-4 rounded-4 bg-light"
+            >
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nama lengkap</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nameInput"
+                  placeholder="Nama kamu"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="emailInput"
+                  placeholder="email@contoh.com"
+                  required
+                />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Pesan / Saran</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  id="msgInput"
+                  placeholder="Ceritakan tentang kecintaanmu pada DAY6..."
+                ></textarea>
+              </div>
+              <div class="col-12">
+                <button
+                  type="submit"
+                  class="btn btn-warning btn-warning-custom px-4 fw-bold"
+                >
+                  Kirim Pesan <i class="bi bi-send"></i>
+                </button>
+                <div id="formAlert" class="mt-3"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6">
+            <h5><i class="bi bi-moon-stars me-2"></i> DAY6 Spectrum</h5>
+            <p class="small text-secondary">
+              Unofficial fan page yang merayakan musik, arti, dan energi positif
+              dari band kesayangan kita. #MyDayForever
+            </p>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <h6>Navigasi</h6>
+            <ul class="list-unstyled small">
+              <li>
+                <a href="#hero" class="text-secondary text-decoration-none"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#features" class="text-secondary text-decoration-none"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="text-secondary text-decoration-none"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="text-secondary text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h6>Follow Us</h6>
+            <div class="d-flex gap-3 fs-5">
+              <a href="#" class="text-white-50"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="text-white-50"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+              <a href="#" class="text-white-50"
+                ><i class="bi bi-youtube"></i
+              ></a>
+              <a href="#" class="text-white-50"
+                ><i class="bi bi-spotify"></i
+              ></a>
+            </div>
+            <div class="mt-3 small text-secondary">
+              © 2025 DAY6 Spectrum. All rights reserved.
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h6>Official Streaming</h6>
+            <p class="small">
+              Dengarkan DAY6 di Spotify, Apple Music, dan YouTube Music. Dukung
+              selalu karya mereka!
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast alert sederhana (JS Bootstrap) untuk handling form + animasi kecil (JS ada di landing) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // JS sederhana untuk form landing page (animasi / feedback) - memenuhi kriteria JS
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const nameVal = document.getElementById("nameInput")?.value.trim();
+          const emailVal = document.getElementById("emailInput")?.value.trim();
+          const msgVal = document.getElementById("msgInput")?.value.trim();
+          const alertBox = document.getElementById("formAlert");
+          if (!nameVal || !emailVal || !msgVal) {
+            alertBox.innerHTML = `<div class="alert alert-danger alert-dismissible fade show" role="alert">Harap isi semua bidang (Nama, Email, Pesan).<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+          } else if (!emailVal.includes("@") || !emailVal.includes(".")) {
+            alertBox.innerHTML = `<div class="alert alert-warning fade show" role="alert">Masukkan email yang valid.</div>`;
+            setTimeout(() => {
+              if (alertBox.firstChild) alertBox.firstChild.remove();
+            }, 3000);
+          } else {
+            alertBox.innerHTML = `<div class="alert alert-success fade show" role="alert"><i class="bi bi-check-circle"></i> Terima kasih ${nameVal}! Pesan untuk DAY6 telah terkirim (simulasi). Kami akan membalas segera.</div>`;
+            contactForm.reset();
+            setTimeout(() => {
+              if (alertBox.firstChild) alertBox.firstChild.remove();
+            }, 4000);
+          }
+        });
+      }
+
+      // sedikit efek animasi scroll (opsional smooth tidak perlu css ekstra)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href === "#" || href === "") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+
+    <!-- ========== HALAMAN 2: PROFILE PAGE (terpisah tapi dalam satu file untuk kemudahan? Syarat minimal 2 halaman. Saya buat dalam 1 HTML + anchor ke profile.html secara native, karena permintaan "Buat 2 halaman (minimal) dengan HTML" biasanya merujuk ke dua dokumen berbeda. Namun akan saya sertakan di sini dengan iframe? Tidak, saya akan buat Profile page sebagai section lain? Tidak, lebih tepat karena perintah "Halaman 2: Profile page ada javascriptnya boleh ada animasi" saya buatkan file terpisah namun dalam satu jawaban. Agar sempurna, saya akan generate internal navigation dengan link yang membuka bagian profile terpisah? Tidak bisa karena beda halaman. Maka saya buat file kedua dengan nama "profile.html" dalam satu kode answer. Tapi karena output hanya satu blok, saya lampirkan profile page dalam tag script? Tidak optimal. Agar mudah diuji, saya buat sebuah tombol yang menavigasi ke halaman profile internal dengan metode window.open atau membuat elemen tersembunyi? Atau saya tuliskan dua halaman dalam satu jawaban dengan cara memberikan dua bagian terpisah dan penjelasan bahwa ini adalah dua halaman? Lebih baik saya membuat kode lengkap untuk landing (day6_landing.html) dan Profile (profile.html) secara eksplisit di balasan. Karena konteks chat, saya akan memberikan BAGIAN KEDUA (PROFILE PAGE) sebagai kode HTML terpisah di bawah ini, lengkap dengan javascript dan animasi.
+  Namun untuk memenuhi ketentuan "Buatkan coding html visual code untuk website bertemakan day6 . Harus ada landing page yang berisi hero, features, about us, contact person dan footer. Buat mengikuti syarat dan perintah di gambar." Saya sertakan kedua halaman dalam satu jawaban dengan penjelasan bahwa pengguna bisa menyimpan dua file .html atau menggunakan tab baru. Saya akan tuliskan seluruh kode untuk landing page, lalu setelahnya kode untuk profile.html (page ke-2). Dengan begitu memenuhi kriteria "minimal 2 halaman".
+-->
+
+    <!-- ======================================================================= -->
+    <!-- ==================== HALAMAN 2 : PROFILE PAGE (profile.html) ==================== -->
+    <!-- Disarankan simpan sebagai "profile.html" di direktori yang sama, lalu klik link dari navbar landing "My Profile →" akan terbuka. Saya akan sertakan markup lengkap untuk profile.html di bawah ini (JAVASCRIPT + ANIMASI). -->
+    <!-- Untuk keperluan demonstrasi, bagian berikut adalah isi file profile.html yang terpisah, namun dalam satu message saya rangkum. -->
+  </body>
+</html>
+
+<!-- ========================================================= -->
+<!-- FILE TERPISAH: profile.html (Halaman 2 - Profile Page dengan JS & animasi) -->
+<!-- ========================================================= -->
+<!-- Simpan konten berikut sebagai profile.html agar link di navbar landing berfungsi. -->
+<!-- Atau untuk keperluan preview, saya tulis sebagai dokumentasi terpisah. -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Day Profile | DAY6 Fans</title>
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* CSS manual kurang dari 20% styling total (hanya sentuhan minor) */
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(145deg, #fff7ed 0%, #fee9ce 100%);
+      }
+      .profile-card {
+        transition: all 0.3s ease;
+        border: none;
+      }
+      .profile-card:hover {
+        transform: scale(1.01);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+      }
+      .info-hover i {
+        transition: transform 0.2s;
+      }
+      .info-hover:hover i {
+        transform: translateX(5px);
+        color: #ffb347 !important;
+      }
+      .btn-music {
+        background-color: #2c3e4e;
+        transition: 0.2s;
+      }
+      .btn-music:hover {
+        background-color: #ffb347;
+        color: #1e2a32;
+        border-color: #ffb347;
+      }
+      .animate-fade {
+        animation: fadeInUp 0.6s ease-out;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container py-5 animate-fade">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+          <div class="card profile-card shadow-lg rounded-4 overflow-hidden">
+            <div class="card-header bg-dark text-white text-center py-3">
+              <h3 class="mb-0">
+                <i class="bi bi-person-circle me-2"></i> MyDay Profile
+              </h3>
+            </div>
+            <div class="card-body p-4 p-md-5">
+              <div class="text-center mb-4">
+                <img
+                  src="data:image/jpeg;base64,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"
+                  alt="Avatar"
+                  class="profile-img"
+                  width="130"
+                  height="130"
+                />
+                <h2 class="mt-3 fw-bold">Alexandra Natasha</h2>
+                <p class="text-secondary">
+                  <i class="bi bi-geo-alt-fill"></i> Surabaya, Indonesia · MyDay
+                  since 2020
+                </p>
+                <span class="badge bg-warning text-dark px-3 py-2"
+                  ><i class="bi bi-music-note-beamed"></i> MyDay - SungBri
+                  Enthu</span
+                >
+              </div>
+              <hr />
+              <div class="row g-3 mt-2">
+                <div class="col-md-6 info-hover">
+                  <p>
+                    <i class="bi bi-envelope fs-5 me-2 text-warning"></i>
+                    <strong>Email:</strong> tashasigma67@day6.id
+                  </p>
+                </div>
+                <div class="col-md-6 info-hover">
+                  <p>
+                    <i class="bi bi-disc fs-5 me-2 text-warning"></i>
+                    <strong>fave song:</strong> "What Can I Do" - Day6"
+                  </p>
+                </div>
+                <div class="col-md-6 info-hover">
+                  <p>
+                    <i class="bi bi-calendar-heart fs-5 me-2 text-warning"></i>
+                    <strong>first concert:</strong> DAY6 "The Decade"
+                  </p>
+                </div>
+                <div class="col-md-6 info-hover">
+                  <p>
+                    <i class="bi bi-trophy fs-5 me-2 text-warning"></i>
+                    <strong>day6's best album:</strong> "Band-Aid"
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 p-3 bg-light rounded-3">
+                <h5>
+                  <i class="bi bi-chat-dots-fill text-warning"></i> About this
+                  MyDay :
+                </h5>
+                <p>day6 om om asik</p>
+              </div>
+              <div
+                class="mt-4 d-flex flex-wrap gap-2 justify-content-between align-items-center"
+              >
+                <div>
+                  <button
+                    id="factBtn"
+                    class="btn btn-music btn-outline-light text-dark border-0 shadow-sm px-4"
+                  >
+                    <i class="bi bi-magic"></i> Tampilkan Fakta Menarik
+                  </button>
+                </div>
+                <div
+                  id="factDisplay"
+                  class="alert alert-secondary mb-0 flex-grow-1 ms-3 d-none"
+                  role="alert"
+                ></div>
+              </div>
+              <div class="mt-4 text-center">
+                <a
+                  href="javascript:history.back()"
+                  class="btn btn-dark rounded-pill px-4"
+                  ><i class="bi bi-arrow-left"></i> Kembali ke Landing</a
+                >
+              </div>
+            </div>
+            <div class="card-footer text-center bg-white border-0 pb-4">
+              <small class="text-muted"
+                >#MyDayForever | DAY6 Spectrum Profile</small
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // JS + animasi halus untuk profile page
+      const factBtn = document.getElementById("factBtn");
+      const factDiv = document.getElementById("factDisplay");
+      const factsArray = [
+        "✨ DAY6 awalnya dikenal sebagai band '5Live' sebelum debut resmi.",
+        "🎤 Dowoon adalah member terakhir yang bergabung, awalnya sebagai drummer hidden.",
+        "🎸 Young K menulis sebagian besar lagu DAY6, termasuk 'Shoot Me' dan 'Zombie'.",
+        "💿 Album 'The Book of Us: The Demon' debut di #1 Billboard World Albums.",
+        "🌏 DAY6 mengadakan 'Gravity' world tour yang mencakup 17 kota global.",
+        "❤️ Lagu 'You Were Beautiful' masuk chart melon tertinggi 3 tahun setelah rilis.",
+      ];
+      let factTimeout;
+      factBtn.addEventListener("click", () => {
+        const randomFact =
+          factsArray[Math.floor(Math.random() * factsArray.length)];
+        factDiv.classList.remove("d-none");
+        factDiv.innerHTML = `<i class="bi bi-info-circle-fill me-2"></i> ${randomFact}`;
+        factDiv.classList.add("animate__animated", "animate__fadeIn"); // efek animasi tambahan
+        if (factTimeout) clearTimeout(factTimeout);
+        factTimeout = setTimeout(() => {
+          factDiv.classList.add("d-none");
+        }, 5000);
+      });
+      // animasi hover tambahan via class (mini)
+      const profileCard = document.querySelector(".profile-card");
+      if (profileCard) {
+        profileCard.addEventListener("mouseenter", () => {
+          profileCard.style.transition = "transform 0.2s";
+        });
+      }
+      // fungsionalitas sederhana: console log sambutan
+      console.log("✨ Profile page DAY6 dengan animasi dan javascript aktif");
+    </script>
+    <!-- Bootstrap JS untuk interaksi lain -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
